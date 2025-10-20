@@ -1,0 +1,23 @@
+# Python Virtual Environment
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE-specific files
+.vscode/
+.idea/
+
+# Environment variables
+.env
+
+# Large data files (add your data folder here if it's large)
+# data/
+
+# Trained models (often large)
+# models/*.pkl
