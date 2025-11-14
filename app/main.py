@@ -1,9 +1,16 @@
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 
 # Create an instance of the FastAPI class
 app = FastAPI()
+
+# --- Mount the static directory ---
+# This makes the 'static' folder available under the '/static' URL path
+static_dir = Path(__file__).parent.parent / "static"
+app.mount("/static", StaticFiles(directory=static_dir), name="static")
+# --- End of mounting ---
 
 # Define a route for the homepage ("/")
 @app.get('/') # Use @app.get for GET requests in FastAPI

@@ -8,14 +8,62 @@
         h1 {
             text-align: center;
         }
+        body {
+            color: white;
+            font-family: Arial, sans-serif; /* Set the font for the page */
+            /* Set the background image */
+            background-image: url("/static/images/blue4.jpg");
+            background-color: #00264D; /* Fallback color if image fails to load */
+            background-size: cover; /* Cover the entire page */
+            background-repeat: no-repeat; /* Do not repeat the image */
+            background-attachment: fixed; /* Keep the image fixed during scroll */
+            background-position: center; /* Center the image */
+            
+            text-align: center;
+        }
+        ul {
+            display: inline-block;
+            text-align: left;
+        }
+        button {
+            display: block; /* Treat the button as a block */
+            margin: 20px auto; /* Add 20px space on top/bottom, and center it horizontally */
+        }
     </style>
 </head>
 <body>
-    <h1>Time series forecasting of chaotic systems</h1>
-    <p>Generate time-series data of a chaotic system. Use that data to train a model.
-        Then use the model to predict the trajectory of the data from the last instant of the training data.
-    </p>
+    <h1>Forecasting chaotic systems</h1>
+    <ul>
+        <li>Generate time-series data of a chaotic system.</li>
+        <li>Use that data to train a model.</li>
+        <li>Then use the model to predict the trajectory of the data from the last instant of the training data.</li>
+    </ul>
 
-    <button>Generate</button>
+    <button id="generate-btn">Generate</button>
+
+    <div id="output-container"></div>
+
+    <script>
+        // 1. Get a reference to the button element
+        const generateButton = document.getElementById('generate-btn');
+
+        // 2. Get a reference to the container where we'll show the output
+        const outputContainer = document.getElementById('output-container');
+
+        // 3. Initialize a counter variable to keep track of clicks
+        let clickCount = 0;
+
+        // 4. Add an event listener to the button for the 'click' event
+        generateButton.addEventListener('click', () => {
+            // 5. This function runs every time the button is clicked
+            
+            // 6. Increment the counter by 1
+            clickCount++;
+
+            // 7. Set the content of our output container to the new count
+            outputContainer.textContent = clickCount;
+        });
+    </script>
+
 </body>
 </html>
